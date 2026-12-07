@@ -1,243 +1,271 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>2. Ayımız Kutlu Olsun ❤️</title>
-    <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-
-        body {
-            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            color: #4a4a4a;
-            overflow-x: hidden;
-        }
-
-        .container {
-            background: rgba(255, 255, 255, 0.9);
-            padding: 35px;
-            border-radius: 20px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-            max-width: 500px;
-            width: 90%;
-            text-align: center;
-            transition: all 0.4s ease;
-        }
-
-        h1, h2 {
-            color: #d6336c;
-            margin-bottom: 15px;
-        }
-
-        p {
-            line-height: 1.6;
-            margin-bottom: 20px;
-        }
-
-        /* 1. AŞAMA: ŞİFRELİ KASA */
-        input[type="password"] {
-            width: 80%;
-            padding: 12px;
-            border: 2px solid #ffb3c6;
-            border-radius: 10px;
-            font-size: 16px;
-            text-align: center;
-            margin-bottom: 15px;
-            outline: none;
-        }
-
-        input[type="password"]:focus {
-            border-color: #d6336c;
-        }
-
-        .btn {
-            background-color: #d6336c;
-            color: white;
-            border: none;
-            padding: 12px 25px;
-            border-radius: 10px;
-            font-size: 16px;
-            cursor: pointer;
-            transition: background 0.3s;
-        }
-
-        .btn:hover {
-            background-color: #a61e4d;
-        }
-
-        .error-msg {
-            color: #e03131;
-            font-size: 14px;
-            margin-top: 10px;
-            display: none;
-        }
-
-        /* 2. AŞAMA: ANA İÇERİK (Başlangıçta gizli) */
-        #main-content {
-            display: none;
-        }
-
-        .counter-box {
-            display: flex;
-            justify-content: space-around;
-            background: #fff0f3;
-            padding: 15px;
-            border-radius: 15px;
-            margin: 20px 0;
-        }
-
-        .time-unit span {
-            display: block;
-            font-size: 24px;
-            font-weight: bold;
-            color: #d6336c;
-        }
-
-        .time-unit small {
-            font-size: 12px;
-            color: #868e96;
-        }
-
-        .memory-card {
-            background: #f8f9fa;
-            border-left: 4px solid #d6336c;
-            padding: 15px;
-            margin: 15px 0;
-            text-align: left;
-            border-radius: 0 10px 10px 0;
-        }
-
-        /* 3. AŞAMA: KAÇAN BUTON OYUNU */
-        .game-area {
-            margin-top: 30px;
-            padding-top: 20px;
-            border-top: 1px dashed #ffb3c6;
-            position: relative;
-            height: 150px;
-        }
-
-        #yes-btn {
-            background-color: #2b8a3e;
-            margin-right: 10px;
-        }
-
-        #no-btn {
-            background-color: #e03131;
-            position: absolute;
-            transition: all 0.2s ease;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2. Ayımız Kutlu Olsun ❤️</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+  body { background: linear-gradient(135deg, #ff9a9e, #fecfef); min-height: 100vh; display: flex; justify-content: center; align-items: center; color: #4a4a4a; padding: 20px 0; overflow-x: hidden; }
+  .container { background: rgba(255,255,255,0.95); padding: 30px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.12); max-width: 480px; width: 92%; text-align: center; }
+  h1, h3 { color: #d6336c; margin-bottom: 12px; }
+  p { line-height: 1.6; margin-bottom: 16px; }
+  input { width: 80%; padding: 12px; border: 2px solid #ffb3c6; border-radius: 10px; font-size: 16px; text-align: center; margin-bottom: 14px; outline: none; }
+  input:focus { border-color: #d6336c; }
+  .btn { background: #d6336c; color: #fff; border: none; padding: 12px 24px; border-radius: 10px; font-size: 16px; cursor: pointer; transition: 0.3s; }
+  .btn:hover { background: #a61e4d; transform: scale(1.03); }
+  .error-msg { color: #e03131; font-size: 14px; margin-top: 8px; display: none; }
+  #main-content { display: none; }
+  .counter-box { display: flex; justify-content: space-around; background: #fff0f3; padding: 15px; border-radius: 15px; margin: 18px 0; }
+  .time-unit span { display: block; font-size: 24px; font-weight: bold; color: #d6336c; }
+  .time-unit small { font-size: 12px; color: #868e96; }
+  .memory-card { background: #f8f9fa; border-left: 4px solid #d6336c; padding: 14px; margin: 14px 0; text-align: left; border-radius: 0 10px 10px 0; }
+  .secret-box { margin: 22px 0; padding: 20px; background: linear-gradient(145deg, #fff5f7, #ffe3ec); border: 2px dashed #f06595; border-radius: 18px; }
+  .game-area { margin-top: 22px; padding-top: 18px; border-top: 1px dashed #ffb3c6; position: relative; height: 140px; }
+  #yes-btn { background: #2b8a3e; margin-right: 10px; }
+  #no-btn { background: #e03131; position: absolute; transition: 0.2s ease; }
+  #garden-modal { display: none; position: fixed; inset: 0; z-index: 9999; background: radial-gradient(ellipse at bottom, #1e0b2b 0%, #040108 100%); flex-direction: column; justify-content: flex-end; align-items: center; overflow: hidden; }
+  #gardenCanvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .garden-overlay { position: relative; z-index: 10; text-align: center; padding: 20px; margin-bottom: 20px; background: rgba(15, 6, 25, 0.68); backdrop-filter: blur(10px); border: 1px solid rgba(255, 179, 198, 0.35); border-radius: 20px; max-width: 90%; opacity: 0; transform: translateY(20px); transition: all 1.5s ease; }
+  .garden-overlay.visible { opacity: 1; transform: translateY(0); }
+  .garden-overlay h2 { color: #ffb3c6; font-size: 20px; margin-bottom: 6px; text-shadow: 0 0 18px rgba(255, 117, 143, 0.9); }
+  .garden-overlay p { color: #fff0f3; font-size: 14px; margin-bottom: 12px; font-style: italic; }
+  .close-garden { background: rgba(255, 117, 143, 0.28); color: #fff; border: 1px solid #ff8fa3; padding: 8px 20px; border-radius: 20px; cursor: pointer; font-size: 14px; }
+</style>
 </head>
 <body>
 
-    <!-- 1. BÖLÜM: ŞİFRE EKRANI -->
-    <div class="container" id="lock-screen">
-        <h1>🔒 Özel Anı Kasası</h1>
-        <p>Bu sayfaya sadece tek bir kişi girebilir.<br>İpucu: Tanıştığımız gün (GGAAYYYY)</p>
-        <input type="password" id="password-input" placeholder="Şifreyi gir...">
-        <br>
-        <button class="btn" onclick="checkPassword()">Kilidi Aç</button>
-        <p class="error-msg" id="error-msg">Yanlış şifre, tekrar dene! ❤️</p>
-    </div>
+<div class="container" id="lock-screen">
+  <h1>🔒 Özel Anı Kasası</h1>
+  <p>Bu sayfaya sadece tek bir kişi girebilir.<br>İpucu: Tanıştığımız gün (GGAAYYYY)</p>
+  <input type="password" id="password-input" placeholder="Şifreyi gir...">
+  <br><button class="btn" onclick="checkPassword()">Kilidi Aç</button>
+  <p class="error-msg" id="error-msg">Yanlış şifre, tekrar dene! ❤️</p>
+</div>
 
-    <!-- 2. BÖLÜM: ANA SAYFA -->
-    <div class="container" id="main-content">
-        <h1>2. Ayımız Kutlu Olsun! ❤️</h1>
-        <p>Seninle geçen her saniye hayatımın en güzel anlarına dönüşüyor.</p>
+<div class="container" id="main-content">
+  <h1>2. Ayımız Kutlu Olsun! ❤️</h1>
+  <p>Seninle geçen her saniye hayatımın en güzel anlarına dönüşüyor.</p>
+  <h3>Birlikte Geçen Zamanımız</h3>
+  <div class="counter-box">
+    <div class="time-unit"><span id="days">0</span><small>Gün</small></div>
+    <div class="time-unit"><span id="hours">0</span><small>Saat</small></div>
+    <div class="time-unit"><span id="minutes">0</span><small>Dakika</small></div>
+    <div class="time-unit"><span id="seconds">0</span><small>Saniye</small></div>
+  </div>
+  <div class="memory-card"><strong>✨ İlk Günümüz:</strong><br>Seni ilk gördüğüm/konuştuğum o an her şeyin bu kadar güzel olacağını hissetmiştim.</div>
+  <div class="memory-card"><strong>💌 Küçük Bir Not:</strong><br>Uzakta olsak bile kalbim hep seninle. Nice güzel aylarımıza...</div>
+  <div class="secret-box">
+    <h3>🎁 Gizli Kutu</h3>
+    <p style="font-size:14px;">İçinde sana özel büyülü bir sürpriz saklı...<br><strong>İpucu:</strong> Fleabag'deki evcil hayvan 🐹</p>
+    <input type="text" id="secret-input" placeholder="Cevabı yaz...">
+    <br><button class="btn" onclick="unlockSecretBox()">Kutuyu Aç</button>
+    <p class="error-msg" id="secret-error">Bilemedin, diziyi biraz daha düşün! 🐾</p>
+  </div>
+  <div class="game-area">
+    <h3>Beni ne kadar seviyorsun? Çok mu? 🥰</h3>
+    <button class="btn" id="yes-btn" onclick="celebrate()">Evet, Çok! ❤️</button>
+    <button class="btn" id="no-btn" onmouseover="moveButton()" onclick="moveButton()">Hayır 😜</button>
+  </div>
+</div>
 
-        <!-- Canlı Sayaç -->
-        <h3>Birlikte Geçen Zamanımız</h3>
-        <div class="counter-box">
-            <div class="time-unit"><span id="days">0</span><small>Gün</small></div>
-            <div class="time-unit"><span id="hours">0</span><small>Saat</small></div>
-            <div class="time-unit"><span id="minutes">0</span><small>Dakika</small></div>
-            <div class="time-unit"><span id="seconds">0</span><small>Saniye</small></div>
-        </div>
+<div id="garden-modal">
+  <canvas id="gardenCanvas"></canvas>
+  <div class="garden-overlay" id="garden-text">
+    <h2>Senin İçin Açan Şakayıklar & Lilyumlar 🌸🤍</h2>
+    <p>"Uzakta olsak da kalbimdeki bahçe hep senin için çiçek açıyor... İyi ki varsın ❤️"</p>
+    <button class="close-garden" onclick="closeGarden()">Sayfaya Dön</button>
+  </div>
+</div>
 
-        <!-- Anı Notları -->
-        <div class="memory-card">
-            <strong>✨ İlk Günümüz:</strong><br>
-            Seni ilk gördüğüm/konuştuğum o an her şeyin bu kadar güzel olacağını hissetmiştim.
-        </div>
-        <div class="memory-card">
-            <strong>💌 Küçük Bir Not:</strong><br>
-            Uzakta olsak bile kalbim hep seninle. Nice güzel aylarımıza...
-        </div>
+<script>
+const SIFRE = "08102026";
+const TARIH = new Date("2026-10-08T00:00:00");
+let animId;
 
-        <!-- Kaçan Buton Oyunu -->
-        <div class="game-area">
-            <h3>Beni ne kadar seviyorsun? Çok mu? 🥰</h3>
-            <button class="btn" id="yes-btn" onclick="celebrate()">Evet, Çok! ❤️</button>
-            <button class="btn" id="no-btn" onmouseover="moveButton()" onclick="moveButton()">Hayır 😜</button>
-        </div>
-    </div>
+function checkPassword() {
+  if (document.getElementById("password-input").value.trim() === SIFRE) {
+    document.getElementById("lock-screen").style.display = "none";
+    document.getElementById("main-content").style.display = "block";
+    setInterval(updateTimer, 1000); updateTimer();
+  } else { document.getElementById("error-msg").style.display = "block"; }
+}
+document.getElementById("password-input").onkeypress = e => { if (e.key === "Enter") checkPassword(); };
 
-    <script>
-        // --- ÖZELLEŞTİRİLECEK AYARLAR ---
-        const DOGUM_VEYA_TANISMA_SIFRESI = "07102026"; // Şifreyi buradan değiştir
-        const BASLANGIC_TARIHI = new Date("2026-10-07T00:00:00"); // YYYY-AA-GG formatında tanışma tarihiniz
-        // --------------------------------
+function unlockSecretBox() {
+  const v = document.getElementById("secret-input").value.trim().toLocaleLowerCase('tr-TR');
+  if (["gine domuzu", "ginedomuzu", "guinea pig", "guineapig", "hilary"].includes(v)) {
+    document.getElementById("secret-error").style.display = "none";
+    startMagicalGarden();
+  } else { document.getElementById("secret-error").style.display = "block"; }
+}
+document.getElementById("secret-input").onkeypress = e => { if (e.key === "Enter") unlockSecretBox(); };
 
-        // Şifre Kontrolü
-        function checkPassword() {
-            const input = document.getElementById("password-input").value;
-            const errorMsg = document.getElementById("error-msg");
+function closeGarden() {
+  cancelAnimationFrame(animId);
+  document.getElementById("garden-modal").style.display = "none";
+  document.getElementById("garden-text").classList.remove("visible");
+}
 
-            if (input === DOGUM_VEYA_TANISMA_SIFRESI) {
-                document.getElementById("lock-screen").style.display = "none";
-                document.getElementById("main-content").style.display = "block";
-                startCounter();
-            } else {
-                errorMsg.style.display = "block";
-            }
-        }
+function startMagicalGarden() {
+  const modal = document.getElementById("garden-modal");
+  const cv = document.getElementById("gardenCanvas");
+  const ctx = cv.getContext("2d");
+  modal.style.display = "flex";
+  cv.width = window.innerWidth; cv.height = window.innerHeight;
+  const W = cv.width, H = cv.height, cx = W / 2;
 
-        // Enter tuşu ile şifre gönderme
-        document.getElementById("password-input").addEventListener("keypress", function(event) {
-            if (event.key === "Enter") {
-                checkPassword();
-            }
+  const stars = Array.from({ length: 70 }, () => ({
+    x: Math.random() * W, y: Math.random() * H * 0.75, r: Math.random() * 1.6 + 0.3, a: Math.random()
+  }));
+  const fireflies = Array.from({ length: 65 }, () => ({
+    x: Math.random() * W, y: Math.random() * H, r: Math.random() * 2.6 + 1,
+    vx: (Math.random() - 0.5) * 0.7, vy: -Math.random() * 0.9 - 0.25,
+    phase: Math.random() * 6.28, color: Math.random() > 0.35 ? "#ffd166" : "#ff8fa3"
+  }));
+
+  const stems = [
+    { x0: cx, y0: H, x1: cx - 175, y1: H * 0.38, cx1: cx - 40, cy1: H * 0.68, type: "lily", d: 0.05, s: 0.95 },
+    { x0: cx, y0: H, x1: cx + 175, y1: H * 0.38, cx1: cx + 40, cy1: H * 0.68, type: "lily", d: 0.08, s: 0.95 },
+    { x0: cx, y0: H, x1: cx - 105, y1: H * 0.26, cx1: cx - 25, cy1: H * 0.58, type: "lily", d: 0.12, s: 1.1 },
+    { x0: cx, y0: H, x1: cx + 105, y1: H * 0.26, cx1: cx + 25, cy1: H * 0.58, type: "lily", d: 0.15, s: 1.1 },
+    { x0: cx, y0: H, x1: cx, y1: H * 0.19, cx1: cx - 8, cy1: H * 0.52, type: "lily", d: 0.18, s: 1.25 },
+    { x0: cx, y0: H, x1: cx - 140, y1: H * 0.50, cx1: cx - 35, cy1: H * 0.76, type: "peony", d: 0.22, s: 0.9 },
+    { x0: cx, y0: H, x1: cx + 140, y1: H * 0.50, cx1: cx + 35, cy1: H * 0.76, type: "peony", d: 0.25, s: 0.9 },
+    { x0: cx, y0: H, x1: cx - 75, y1: H * 0.37, cx1: cx - 20, cy1: H * 0.66, type: "peony", d: 0.28, s: 1.05 },
+    { x0: cx, y0: H, x1: cx + 75, y1: H * 0.37, cx1: cx + 20, cy1: H * 0.66, type: "peony", d: 0.31, s: 1.05 },
+    { x0: cx, y0: H, x1: cx, y1: H * 0.32, cx1: cx + 10, cy1: H * 0.62, type: "peony", d: 0.34, s: 1.25 },
+    { x0: cx, y0: H, x1: cx - 45, y1: H * 0.53, cx1: cx - 12, cy1: H * 0.78, type: "lily", d: 0.37, s: 0.85 },
+    { x0: cx, y0: H, x1: cx + 45, y1: H * 0.53, cx1: cx + 12, cy1: H * 0.78, type: "lily", d: 0.40, s: 0.85 },
+    { x0: cx, y0: H, x1: cx - 95, y1: H * 0.61, cx1: cx - 25, cy1: H * 0.82, type: "peony", d: 0.43, s: 0.8 },
+    { x0: cx, y0: H, x1: cx + 95, y1: H * 0.61, cx1: cx + 25, cy1: H * 0.82, type: "peony", d: 0.46, s: 0.8 }
+  ];
+
+  let startTime = performance.now();
+
+  function drawDetailedLily(x, y, bloom, scale) {
+    if (bloom <= 0) return;
+    ctx.save(); ctx.translate(x, y); ctx.scale(bloom * scale, bloom * scale);
+    ctx.shadowColor = "#ff8fa3"; ctx.shadowBlur = 24;
+    for (let layer = 0; layer < 2; layer++) {
+      for (let i = 0; i < 3; i++) {
+        ctx.save();
+        ctx.rotate((i * 2 * Math.PI) / 3 + layer * (Math.PI / 3) + (1 - bloom) * 0.6);
+        const len = layer === 0 ? 74 : 66;
+        const wid = layer === 0 ? 19 : 16;
+        const g = ctx.createLinearGradient(0, 0, 0, -len);
+        g.addColorStop(0, "#e01e5a"); g.addColorStop(0.28, "#ffb3c6"); g.addColorStop(0.65, "#fff5f7"); g.addColorStop(1, "#ffffff");
+        ctx.fillStyle = g;
+        ctx.beginPath(); ctx.moveTo(0, 0); ctx.bezierCurveTo(-wid, -len * 0.35, -wid * 0.7, -len * 0.8, 0, -len);
+        ctx.bezierCurveTo(wid * 0.7, -len * 0.8, wid, -len * 0.35, 0, 0); ctx.fill();
+        ctx.strokeStyle = "rgba(255, 117, 143, 0.45)"; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(0, -4); ctx.lineTo(0, -len * 0.82); ctx.stroke();
+        ctx.fillStyle = "#9d0208";
+        [[-3,-16],[3,-19],[-4,-24],[4,-26],[0,-22],[-2,-31],[2,-32]].forEach(([dx,dy]) => {
+          ctx.beginPath(); ctx.arc(dx, dy, 1.1, 0, 6.28); ctx.fill();
         });
+        ctx.restore();
+      }
+    }
+    ctx.shadowColor = "#ffd166"; ctx.shadowBlur = 14;
+    for (let j = -2; j <= 2; j++) {
+      ctx.strokeStyle = "#9ef01a"; ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.moveTo(0, 0); ctx.quadraticCurveTo(j * 6, -16, j * 9, -28); ctx.stroke();
+      ctx.fillStyle = "#f77f00"; ctx.beginPath(); ctx.ellipse(j * 9, -28, 3.2, 1.6, 0.4, 0, 6.28); ctx.fill();
+    }
+    ctx.fillStyle = "#ccff33"; ctx.beginPath(); ctx.arc(0, -32, 2.4, 0, 6.28); ctx.fill();
+    ctx.restore();
+  }
 
-        // Canlı Sayaç Fonksiyonu
-        function startCounter() {
-            setInterval(() => {
-                const now = new Date();
-                const diff = now - BASLANGIC_TARIHI;
+  function drawDetailedPeony(x, y, bloom, scale) {
+    if (bloom <= 0) return;
+    ctx.save(); ctx.translate(x, y); ctx.scale(bloom * scale, bloom * scale);
+    ctx.shadowColor = "#ff4d6d"; ctx.shadowBlur = 28;
+    const rings = [
+      { n: 12, r: 46, c1: "#800f2f", c2: "#ff4d6d" },
+      { n: 11, r: 38, c1: "#a4133c", c2: "#ff758f" },
+      { n: 10, r: 30, c1: "#c9184a", c2: "#ff8fa3" },
+      { n: 9,  r: 22, c1: "#ff4d6d", c2: "#ffb3c1" },
+      { n: 7,  r: 14, c1: "#ff8fa3", c2: "#ffccd5" },
+      { n: 5,  r: 7,  c1: "#ffb3c1", c2: "#fff0f3" }
+    ];
+    rings.forEach((rg, idx) => {
+      for (let i = 0; i < rg.n; i++) {
+        ctx.save();
+        ctx.rotate((i * 6.28) / rg.n + idx * 0.55 + (1 - bloom) * 0.8);
+        const g = ctx.createRadialGradient(0, -rg.r * 0.35, 1, 0, -rg.r * 0.5, rg.r);
+        g.addColorStop(0, rg.c1); g.addColorStop(0.75, rg.c2); g.addColorStop(1, "#fff0f3");
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.bezierCurveTo(-rg.r * 0.55, -rg.r * 0.3, -rg.r * 0.65, -rg.r * 0.95, 0, -rg.r * 1.05);
+        ctx.bezierCurveTo(rg.r * 0.65, -rg.r * 0.95, rg.r * 0.55, -rg.r * 0.3, 0, 0);
+        ctx.fill();
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.35)"; ctx.lineWidth = 0.7; ctx.stroke();
+        ctx.restore();
+      }
+    });
+    ctx.fillStyle = "#ffd166"; ctx.beginPath(); ctx.arc(0, 0, 4.5, 0, 6.28); ctx.fill();
+    ctx.restore();
+  }
 
-                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-                const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-                const minutes = Math.floor((diff / 1000 / 60) % 60);
-                const seconds = Math.floor((diff / 1000) % 60);
+  function loop(now) {
+    const elapsed = (now - startTime) / 1000;
+    ctx.clearRect(0, 0, W, H);
+    stars.forEach(st => {
+      ctx.fillStyle = `rgba(255,255,255,${0.3 + Math.sin(elapsed * 2 + st.a * 10) * 0.4})`;
+      ctx.beginPath(); ctx.arc(st.x, st.y, st.r, 0, 6.28); ctx.fill();
+    });
+    for (let i = -8; i <= 8; i++) {
+      const gp = Math.min(1, elapsed / 1.5);
+      ctx.save(); ctx.strokeStyle = "#38b000"; ctx.shadowColor = "#70e000"; ctx.shadowBlur = 12;
+      ctx.lineWidth = 3.5; ctx.lineCap = "round";
+      ctx.beginPath(); ctx.moveTo(cx + i * 16, H);
+      ctx.quadraticCurveTo(cx + i * 34, H - 95 * gp, cx + i * 58, H - 165 * gp);
+      ctx.stroke(); ctx.restore();
+    }
+    stems.forEach(s => {
+      const t = Math.max(0, Math.min(1, (elapsed - s.d) / 1.6));
+      if (t <= 0) return;
+      const curX = (1 - t) * (1 - t) * s.x0 + 2 * (1 - t) * t * s.cx1 + t * t * s.x1;
+      const curY = (1 - t) * (1 - t) * s.y0 + 2 * (1 - t) * t * s.cy1 + t * t * s.y1;
+      ctx.save();
+      ctx.strokeStyle = "#52b788"; ctx.shadowColor = "#52b788"; ctx.shadowBlur = 10;
+      ctx.lineWidth = 4.5; ctx.lineCap = "round";
+      ctx.beginPath(); ctx.moveTo(s.x0, s.y0); ctx.quadraticCurveTo(s.cx1, s.cy1, curX, curY); ctx.stroke();
+      if (t > 0.5) {
+        const lx = (s.x0 + curX) * 0.5, ly = (s.y0 + curY) * 0.5;
+        ctx.fillStyle = "#40916c"; ctx.beginPath(); ctx.ellipse(lx - 12, ly, 16, 6, -0.5, 0, 6.28); ctx.fill();
+        ctx.beginPath(); ctx.ellipse(lx + 12, ly - 15, 16, 6, 0.5, 0, 6.28); ctx.fill();
+      }
+      ctx.restore();
+      const bloom = Math.max(0, Math.min(1, (elapsed - s.d - 1.1) / 1.4));
+      if (s.type === "lily") drawDetailedLily(curX, curY, bloom, s.s);
+      else drawDetailedPeony(curX, curY, bloom, s.s);
+    });
+    fireflies.forEach(f => {
+      f.x += f.vx; f.y += f.vy; f.phase += 0.05;
+      if (f.y < 0) { f.y = H; f.x = Math.random() * W; }
+      ctx.save(); ctx.globalAlpha = Math.max(0, 0.4 + Math.sin(f.phase) * 0.55);
+      ctx.fillStyle = f.color; ctx.shadowColor = f.color; ctx.shadowBlur = 15;
+      ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.28); ctx.fill(); ctx.restore();
+    });
+    if (elapsed > 2.4) document.getElementById("garden-text").classList.add("visible");
+    animId = requestAnimationFrame(loop);
+  }
+  animId = requestAnimationFrame(loop);
+}
 
-                document.getElementById("days").innerText = days;
-                document.getElementById("hours").innerText = hours;
-                document.getElementById("minutes").innerText = minutes;
-                document.getElementById("seconds").innerText = seconds;
-            }, 1000);
-        }
-
-        // Kaçan Buton Fonksiyonu
-        function moveButton() {
-            const noBtn = document.getElementById("no-btn");
-            const x = Math.random() * 200 - 100;
-            const y = Math.random() * 80 - 40;
-            noBtn.style.transform = `translate(${x}px, ${y}px)`;
-        }
-
-        // Evet Butonuna Basınca
-        function celebrate() {
-            alert("Biliyordum! Ben de seni her şeyden çok seviyorum! ❤️🎉");
-        }
-    </script>
+function updateTimer() {
+  const d = new Date() - TARIH;
+  document.getElementById("days").innerText = Math.floor(d / 86400000);
+  document.getElementById("hours").innerText = Math.floor((d / 3600000) % 24);
+  document.getElementById("minutes").innerText = Math.floor((d / 60000) % 60);
+  document.getElementById("seconds").innerText = Math.floor((d / 1000) % 60);
+}
+function moveButton() { document.getElementById("no-btn").style.transform = `translate(${Math.random()*180-90}px, ${Math.random()*70-35}px)`; }
+function celebrate() { alert("Biliyordum! Ben de seni her şeyden çok seviyorum! ❤️🎉"); }
+</script>
 </body>
 </html>
+
