@@ -35,6 +35,13 @@
   .chat-vault input { border-color: #63e6be; }
   .chat-vault .btn { background: #0ca678; }
   .chat-vault .btn:hover { background: #087f5b; }
+
+  .landscape-vault { background: linear-gradient(145deg, #e7f5ff, #d0ebff); border-color: #339af0; }
+  .landscape-vault h3 { color: #1971c2; }
+  .landscape-vault input { border-color: #74c0fc; }
+  .landscape-vault .btn { background: #1c7ed6; }
+  .landscape-vault .btn:hover { background: #1864ab; }
+
   .proposal-vault { background: linear-gradient(145deg, #ffe3ec, #ffc2d1); border: 2px solid #ff4d6d; box-shadow: 0 6px 20px rgba(255, 77, 109, 0.2); }
 
   .game-area { margin-top: 22px; padding-top: 18px; border-top: 1px dashed #ffb3c6; position: relative; height: 140px; }
@@ -54,6 +61,11 @@
   .show-controls { position: relative; z-index: 10; margin-top: 18px; }
   .close-garden { background: rgba(255,117,143,0.3); color: #fff; border: 1px solid #ff8fa3; padding: 8px 20px; border-radius: 20px; cursor: pointer; font-size: 14px; }
 
+  #landscape-modal { display: none; position: fixed; inset: 0; z-index: 10000; background: radial-gradient(circle at center, #0c2238 0%, #040914 100%); flex-direction: column; justify-content: center; align-items: center; padding: 20px; overflow: hidden; }
+  .video-frame { position: relative; z-index: 5; background: rgba(255,255,255,0.12); backdrop-filter: blur(8px); padding: 12px; border-radius: 20px; border: 1px solid rgba(116, 192, 252, 0.45); box-shadow: 0 0 50px rgba(51, 154, 240, 0.45); max-width: 560px; width: 95%; }
+  .video-frame video { width: 100%; max-height: 70vh; border-radius: 12px; display: block; background: #000; }
+  .landscape-title { color: #d0ebff; font-size: 16px; margin-top: 12px; font-weight: bold; }
+
   #garden-modal { display: none; position: fixed; inset: 0; z-index: 9999; background: radial-gradient(ellipse at bottom, #1e0b2b 0%, #040108 100%); flex-direction: column; justify-content: flex-end; align-items: center; overflow: hidden; }
   #gardenCanvas { position: absolute; inset: 0; width: 100%; height: 100%; }
   .garden-overlay { position: relative; z-index: 10; text-align: center; padding: 20px; margin-bottom: 20px; background: rgba(15,6,25,0.7); border: 1px solid rgba(255,179,198,0.35); border-radius: 20px; max-width: 90%; opacity: 0; transition: 1.5s ease; }
@@ -72,6 +84,8 @@
 </head>
 <body>
 <audio id="bg-music" loop><source src="sarkimiz.mp3" type="audio/mpeg"></audio>
+<audio id="landscape-music" loop><source src="manzara_sarki.mp3" type="audio/mpeg"></audio>
+
 <div class="vinyl-wrapper" onclick="toggleVinyl()">
   <div class="vinyl-disc" id="vinyl-disc"></div>
   <span class="vinyl-label" id="vinyl-text">Çal 🎵</span>
@@ -114,16 +128,24 @@
     <p class="error-msg" id="secret-error">Bilemedin, diziyi biraz daha düşün! 🐾</p>
   </div>
 
+  <div class="secret-box landscape-vault">
+    <h3>🌄 Manzara Kutusu</h3>
+    <p style="font-size:14px;">Sana özel bir manzara ve şarkı saklı...<br><strong>İpucu:</strong> Senin çok sevdiğin çiçeklerden birisi aşkım</p>
+    <input type="text" id="landscape-input" placeholder="Çiçeği yaz...">
+    <br><button class="btn" onclick="unlockLandscapeBox()">Videoyu Aç 🎬</button>
+    <p class="error-msg" id="landscape-error">Bilemedin güzelim, en sevdiğin çiçeği düşün! 🤍</p>
+  </div>
+
   <div class="secret-box proposal-vault" id="proposal-box">
     <h3>💖 Kalpli Kasa </h3>
     <div id="proposal-locked-msg">
       <p style="font-size:14px; color:#a61e4d; margin-bottom:0;">
         🔒 <strong>Bu kasa şu an mühürlü!</strong><br>
-        Kilidini açmak için önce yukarıdaki <strong>Gizli Sandığı</strong> ve <strong>Sürpriz Kutu</strong>'yu açmalısın. ✨
+        Kilidini açmak için önce yukarıdaki <strong>Gizli Sandığı</strong>, <strong>Sürpriz Kutu</strong>'yu ve <strong>Manzara Kutusu</strong>'nu açmalısın. ✨
       </p>
     </div>
     <div id="proposal-unlocked-ui" style="display:none;">
-      <p style="font-size:14px;">Tüm anıları ve çiçekleri gördün, artık son kilit açıldı...<br><strong>İpucu:</strong> Güzelimin doğduğu gün, iyi ki var 🎂✨</p>
+      <p style="font-size:14px;">Tüm anıları, çiçekleri ve manzarayı gördün, artık son kilit açıldı...<br><strong>İpucu:</strong> Güzelimin doğduğu gün, iyi ki var 🎂✨</p>
       <input type="text" id="proposal-input" placeholder="Günü yaz...">
       <br><button class="btn" onclick="unlockProposalVault()">Kalpli Kasayı Aç 💘</button>
       <p class="error-msg" id="proposal-error">Kasa kilitli kaldı, güzelimin doğduğu günü düşün! ❤️</p>
@@ -144,6 +166,17 @@
     <div class="polaroid-caption" id="show-caption">Bizim Anımız #1 / 35 ❤️</div>
   </div>
   <div class="show-controls"><button class="close-garden" onclick="closePhotoShow()">Sayfaya Dön</button></div>
+</div>
+
+<div id="landscape-modal">
+  <div class="video-frame">
+    <video id="landscape-video" controls playsinline>
+      <source src="manzara_video.mp4" type="video/mp4">
+      Tarayıcın video oynatmayı desteklemiyor.
+    </video>
+    <div class="landscape-title">Seninle Her Manzara Güzel 🌄🎶</div>
+  </div>
+  <div class="show-controls"><button class="close-garden" onclick="closeLandscapeModal()">Sayfaya Dön</button></div>
 </div>
 
 <div id="garden-modal">
@@ -167,15 +200,16 @@
     <button class="close-garden" style="color:#d6336c; border-color:#d6336c;" onclick="closeProposal()">Kapat</button>
   </div>
 </div>
+
 <script>
 const SIFRE = "08102026";
 const TARIH = new Date("2026-10-08T20:25:00");
 const TOPLAM_WP = 35;
 let currentWp = 1, showTimer, animId;
-let aniAcildi = false, cicekAcildi = false;
+let aniAcildi = false, cicekAcildi = false, manzaraAcildi = false;
 
 function checkFinalUnlock() {
-  if (aniAcildi && cicekAcildi) {
+  if (aniAcildi && cicekAcildi && manzaraAcildi) {
     document.getElementById("proposal-locked-msg").style.display = "none";
     document.getElementById("proposal-unlocked-ui").style.display = "block";
   }
@@ -244,8 +278,49 @@ function unlockSecretBox() {
 document.getElementById("secret-input").onkeypress = e => { if (e.key === "Enter") unlockSecretBox(); };
 function closeGarden() { cancelAnimationFrame(animId); document.getElementById("garden-modal").style.display = "none"; document.getElementById("garden-text").classList.remove("visible"); }
 
+function unlockLandscapeBox() {
+  const val = document.getElementById("landscape-input").value.trim().toLocaleLowerCase('tr-TR');
+  if (val === "lilyum") {
+    document.getElementById("landscape-error").style.display = "none";
+    manzaraAcildi = true; checkFinalUnlock(); openLandscapeModal();
+  } else { document.getElementById("landscape-error").style.display = "block"; }
+}
+document.getElementById("landscape-input").onkeypress = e => { if (e.key === "Enter") unlockLandscapeBox(); };
+
+function openLandscapeModal() {
+  const modal = document.getElementById("landscape-modal");
+  const video = document.getElementById("landscape-video");
+  const bgMusic = document.getElementById("bg-music");
+  const landMusic = document.getElementById("landscape-music");
+  const disc = document.getElementById("vinyl-disc");
+  const label = document.getElementById("vinyl-text");
+
+  if (!bgMusic.paused) {
+    bgMusic.pause();
+    disc.classList.remove("spinning");
+    label.innerText = "Çal 🎵";
+  }
+
+  modal.style.display = "flex";
+  video.currentTime = 0;
+  video.play().catch(() => {});
+
+  landMusic.currentTime = 0;
+  landMusic.play().catch(() => {});
+}
+
+function closeLandscapeModal() {
+  const modal = document.getElementById("landscape-modal");
+  const video = document.getElementById("landscape-video");
+  const landMusic = document.getElementById("landscape-music");
+
+  video.pause();
+  landMusic.pause();
+  modal.style.display = "none";
+}
+
 function unlockProposalVault() {
-  if (!aniAcildi || !cicekAcildi) return;
+  if (!aniAcildi || !cicekAcildi || !manzaraAcildi) return;
   if (document.getElementById("proposal-input").value.trim() === "29") {
     document.getElementById("proposal-error").style.display = "none"; startHeartRainProposal();
   } else { document.getElementById("proposal-error").style.display = "block"; }
@@ -265,6 +340,7 @@ function startHeartRainProposal() {
 }
 function acceptProposal() { document.getElementById("proposal-text").innerHTML = "<strong>VE ARTIK RESMEN SEVGİLİYİZ! 🎉❤️</strong><br><br>Hayatımın en güzel 'Evet'i... İyi ki varsın, iyi ki benimlesin! 🥰💍"; }
 function closeProposal() { document.getElementById("proposal-modal").style.display = "none"; }
+
 function startMagicalGarden() {
   const modal = document.getElementById("garden-modal"), cv = document.getElementById("gardenCanvas"), ctx = cv.getContext("2d");
   modal.style.display = "flex"; cv.width = window.innerWidth; cv.height = window.innerHeight;
